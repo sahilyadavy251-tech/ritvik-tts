@@ -1,0 +1,58 @@
+name: ritvik-tts
+
+on:
+  push:
+    paths:
+      - "tts/request.json"
+
+permissions:
+  contents: write
+
+jobs:
+  speak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install gradio client
+        run: pip install -q gradio_client
+      - name: Generate speech
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request
+          req = json.loads(pathlib.Path("tts/request.json").read_text(encoding="utf-8"))
+          out_dir = pathlib.Path("tts/out"); out_dir.mkdir(parents=True, exist_ok=True)
+          try:
+              from gradio_client import Client
+              client = Client("maya-research/maya2-native-studio")
+              seed = float(req.get("seed") or 0)
+              out = client.predict(
+                  text=req["text"], lang=req.get("lang") or "hi",
+                  voice=req.get("voice") or "Ritvik", normalize=True,
+                  seed=seed, randomize=seed <= 0, api_name="/speak",
+              )
+              print("result:", out)
+              url = out["audio_url"] if isinstance(out, dict) else str(out)
+              if url.startswith("/"):
+                  url = "https://maya-research-maya2-native-studio.hf.space" + url
+              data = urllib.request.urlopen(url, timeout=180).read()
+              (out_dir / "ritvik.wav").write_bytes(data)
+              status = {"ok": True, "bytes": len(data),
+                        "duration": out.get("duration") if isinstance(out, dict) else None,
+                        "seed": out.get("seed") if isinstance(out, dict) else None,
+                        "voice": req.get("voice") or "Ritvik"}
+          except Exception as e:
+              status = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+          (out_dir / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
+          print(status)
+          PY
+      - name: Commit result
+        run: |
+          git config user.name "ritvik-tts-bot"
+          git config user.email "sahilyadavy251@gmail.com"
+          git add tts/out
+          git diff --cached --quiet || git commit -m "tts: result $(date -u +%FT%TZ)"
+          git push
