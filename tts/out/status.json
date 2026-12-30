@@ -1,7 +1,18 @@
 {
- "ok": true,
- "bytes": 1255244,
- "duration": 26.1,
- "seed": 1453159329,
- "voice": "Ritvik"
+ "ok": false,
+ "error": "AppError: You have exceeded your ZeroGPU quota (90s requested vs. 80s left). Try again in 23:57:05. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens",
+ "files": [
+  {
+   "file": "ritvik_00.wav",
+   "bytes": 249644,
+   "duration": 5.2,
+   "seed": 647783221
+  },
+  {
+   "file": "ritvik_01.wav",
+   "bytes": 92204,
+   "duration": 1.9,
+   "seed": 298558013
+  }
+ ]
 }
