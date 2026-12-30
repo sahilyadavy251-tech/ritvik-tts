@@ -42,7 +42,8 @@ jobs:
                   if url.startswith("/"):
                       url = "https://maya-research-maya2-native-studio.hf.space" + url
                   data = urllib.request.urlopen(url, timeout=180).read()
-                  name = "ritvik.wav" if len(texts) == 1 else ("ritvik_%02d.wav" % i)
+                  start = int(req.get("start") or 0)
+                  name = "ritvik.wav" if len(texts) == 1 and not start else ("ritvik_%02d.wav" % (start + i))
                   (out_dir / name).write_bytes(data)
                   results.append({"file": name, "bytes": len(data),
                                   "duration": out.get("duration") if isinstance(out, dict) else None,
