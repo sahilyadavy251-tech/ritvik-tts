@@ -1,24 +1,12 @@
 {
- "ok": false,
- "error": "AppError: You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens",
+ "ok": true,
+ "voice": "Ritvik",
  "files": [
   {
-   "file": "ritvik_02.wav",
-   "bytes": 96044,
-   "duration": 2.0,
-   "seed": 1710737314
-  },
-  {
-   "file": "ritvik_03.wav",
-   "bytes": 261164,
-   "duration": 5.4,
-   "seed": 1628296957
-  },
-  {
-   "file": "ritvik_04.wav",
-   "bytes": 145964,
-   "duration": 3.0,
-   "seed": 462992777
+   "file": "ritvik.wav",
+   "bytes": 1462604,
+   "duration": 30.5,
+   "seed": 884280324
   }
  ]
 }
